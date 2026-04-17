@@ -1,0 +1,68 @@
+import {
+    Button,
+    VerticalBox,
+    HorizontalBox,
+    ListView,
+} from "std-widgets.slint";
+// import {
+//     MaterialWindow,
+//     TextButton,
+//     OutlinedCard,
+//     Vertical,
+//     Horizontal,
+// } from "material-1.0/material.slint";
+
+export struct UsbDevInfo {
+    vendor-id: string,
+    vendor-name: string,
+    product-id: string,
+    product-name: string,
+}
+
+component UsbDevCard inherits Rectangle {
+    in property <UsbDevInfo> dev_info;
+    height: 80px;
+    HorizontalBox {
+        VerticalBox {
+            Text {
+                text: "Vendor: \{root.dev_info.vendor-name}";
+            }
+
+            Text {
+                text: "Device: \{root.dev_info.product-name}";
+            }
+
+            Text {
+                text: "Vendor ID: \{root.dev_info.vendor-id} Device ID:\{root.dev_info.product-id}";
+            }
+        }
+
+        Button {
+            text: "Share";
+            clicked => {
+            }
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "NUHub";
+    min-width: 400px;
+    min-height: 480px;
+    in-out property <[UsbDevInfo]> usb_devs: [];
+    callback refresh-usb-devices();
+    VerticalBox {
+        Button {
+            text: "refresh USB devices";
+            clicked => {
+                refresh-usb-devices();
+            }
+        }
+
+        ListView {
+            for dev_info in root.usb_devs: UsbDevCard {
+                dev_info: dev_info;
+            }
+        }
+    }
+}

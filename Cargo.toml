@@ -1,0 +1,24 @@
+[package]
+name = "nuhub"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "nuhub_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nuhub"
+path = "src/cli.rs"
+
+[[bin]]
+name = "nuhub_slint"
+path = "src/slint.rs"
+
+[dependencies]
+nusb = "0.2.3"
+slint = "1.16.0"
+usbip = "0.8.0"
+
+[build-dependencies]
+slint-build = "1.16.0"
