@@ -1,0 +1,80 @@
+import {
+    HorizontalBox,
+    VerticalBox,
+    Button,
+    ListView,
+    CheckBox,
+    Palette,
+} from "std-widgets.slint";
+
+export struct UsbDevInfo {
+    vendor-id: string,
+    vendor-name: string,
+    product-id: string,
+    product-name: string,
+}
+
+export component UsbDeviceList {
+    in-out property <[UsbDevInfo]> usb_devs: [];
+    in-out property <bool> share-enabled: false;
+    callback refresh-usb-devices() -> [UsbDevInfo];
+
+    VerticalBox {
+        Rectangle {
+            background: share-enabled ? green : orange;
+            border-radius: 4px;
+            HorizontalBox {
+                alignment: space-between;
+                VerticalLayout {
+                    alignment: center;
+                    Text {
+                        text: share-enabled ? "Sharing" : "Not sharing";
+                    }
+                }
+
+                Button {
+                    text: share-enabled ? "Stop share" : "Start share";
+                    clicked => {
+                        share-enabled = !share-enabled;
+                    }
+                }
+            }
+        }
+
+        ListView {
+            for dev_info in root.usb_devs: Rectangle {
+                border-radius: 4px;
+                border-width: 1px;
+                border-color: Palette.border;
+                height: 80px;
+                HorizontalBox {
+                    VerticalBox {
+                        Text {
+                            text: "Vendor: \{dev_info.vendor-name}";
+                        }
+
+                        Text {
+                            text: "Device: \{dev_info.product-name}";
+                        }
+
+                        Text {
+                            text: "Vendor ID: \{dev_info.vendor-id} Device ID:\{dev_info.product-id}";
+                        }
+                    }
+
+                    CheckBox {
+                        text: "Share";
+                        enabled: !share-enabled;
+                    }
+                }
+            }
+        }
+
+        Button {
+            text: "refresh USB devices";
+            clicked => {
+                usb_devs = refresh-usb-devices();
+            }
+        }
+    }
+}

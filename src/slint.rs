@@ -26,18 +26,11 @@ fn refresh_usb_devices() -> Vec<UsbDevInfo> {
 
 pub fn main() -> Result<(), Box<dyn std::error::Error>> {
     let ui = AppWindow::new()?;
-
-    ui.on_refresh_usb_devices({
+    ui.global::<Backend>().on_refresh_usb_devices(|| {
         let dev_infos_vec = refresh_usb_devices();
         let dev_infos_ptr = Rc::new(slint::VecModel::from(dev_infos_vec));
-        let ui_weak = ui.as_weak();
-        move || {
-            if let Some(ui) = ui_weak.upgrade() {
-                ui.set_usb_devs(dev_infos_ptr.clone().into());
-            }
-        }
+        dev_infos_ptr.clone().into()
     });
-    ui.invoke_refresh_usb_devices();
     ui.run()?;
 
     Ok(())
